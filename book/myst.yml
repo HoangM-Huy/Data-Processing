@@ -1,0 +1,15 @@
+# See docs at: https://mystmd.org/guide/frontmatter
+version: 1
+project:
+  id: 2c18313f-092d-4d5a-81e1-7a68b6a06a09
+  # title:
+  # description:
+  # keywords: []
+  # authors: []
+  github: https://github.com/HoangM-Huy/Data-Processing
+  # To autogenerate a Table of Contents, run "jupyter book init --write-toc"
+site:
+  template: book-theme
+  # options:
+  #   favicon: favicon.ico
+  #   logo: site_logo.png

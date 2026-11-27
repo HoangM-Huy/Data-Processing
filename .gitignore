@@ -1,0 +1,10 @@
+# Bỏ qua toàn bộ file dữ liệu thô và dữ liệu đã xử lý, chỉ giữ lại thư mục
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Bỏ qua thư mục build của Jupyter Book và cache Python
+book/_build/
+__pycache__/
+.ipynb_checkpoints/
