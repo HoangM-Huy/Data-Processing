@@ -8,3 +8,5 @@ data/processed/*
 book/_build/
 __pycache__/
 .ipynb_checkpoints/
+# MyST build outputs
+_build

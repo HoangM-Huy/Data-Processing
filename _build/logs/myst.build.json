@@ -1,8 +1,6 @@
 {
   "input": {
-    "files": [
-      "book/"
-    ],
+    "files": [],
     "opts": {
       "execute": false,
       "executeParallel": 7,
@@ -15,7 +13,7 @@
       "meca": false,
       "cff": false,
       "site": false,
-      "html": false,
+      "html": true,
       "all": false,
       "doiBib": false,
       "watch": false,
@@ -25,7 +23,8 @@
       "ci": false,
       "maxSizeWebp": 1572864,
       "keepHost": false
-    }
+    },
+    "performSiteBuild": true
   },
   "exports": []
 }
