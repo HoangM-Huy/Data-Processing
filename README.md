@@ -76,6 +76,8 @@ myst build --html --execute --execute-parallel 1
 
 `--execute-parallel 1` chỉ đảm bảo mỗi lần có tối đa một notebook được thực thi; MyST đảm bảo thứ tự cell bên trong từng notebook nhưng không cam kết thứ tự thực thi giữa các notebook. Nếu cần chắc chắn chạy `01_EDA_tabular.ipynb` → `02_preprocessing_tabular.ipynb` → `06_text_preprocessing.ipynb`, hãy mở và chạy lần lượt từng notebook theo thứ tự đó trong VS Code/Jupyter, lưu lại, rồi build website bằng `myst build --html` (không thêm `--execute`). Việc thực thi có thể lâu vì một số cell chạy các thí nghiệm tính toán nặng.
 
+Lệnh build chỉ cập nhật bản HTML trên máy trong `_build/html/`; `--execute` lưu cache thực thi trong `_build/execute/`. Lệnh này không tự đẩy thay đổi lên GitHub Pages.
+
 ### 4. Xem trước trên máy
 
 Lệnh sau chạy máy chủ xem trước; giữ terminal mở trong khi truy cập đường dẫn được hiển thị:
@@ -88,7 +90,7 @@ myst start
 
 ### 5. Xuất bản lên GitHub Pages
 
-Repository có GitHub Actions workflow tại `.github/workflows/deploy-book.yml`. Sau khi push thay đổi lên nhánh `main`, workflow sẽ build HTML và deploy lên GitHub Pages. Không cần commit thư mục `_build/html/`.
+Repository có GitHub Actions workflow tại `.github/workflows/deploy-book.yml`. Sau khi push thay đổi lên nhánh `main`, workflow sẽ build HTML và deploy lên GitHub Pages. Workflow chỉ build, không dùng `--execute`, nên trang online lấy code và output đã lưu trong các file `.ipynb` được commit. Nếu muốn xuất bản output mới, hãy chạy notebook, lưu các output vào `.ipynb`, rồi commit và push các file đó lên `main`. Không cần commit thư mục `_build/`.
 
 Lần đầu thiết lập, vào **GitHub repository → Settings → Pages → Build and deployment**, chọn **GitHub Actions** làm nguồn deploy. Sau khi workflow hoàn tất, website sẽ có tại:
 
