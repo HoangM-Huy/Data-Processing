@@ -440,7 +440,7 @@ Có $6$ biến phân loại. Số mức trên Train (gồm mức `Missing`): `Lo
 
 **Target Encoding có làm mượt và cross-validation:** $\text{enc}(c) = \frac{S_c + m\,\bar y}{n_c + m}$ với $m = 20$. Trên Train, mỗi dòng được mã hóa bằng bảng thống kê tính trên các fold **khác** (*out-of-fold*, $K = 5$) nên nhãn của chính nó không tham gia; trên Test dùng bảng của toàn Train, mức chưa từng thấy nhận $\bar y$.
 
-**Ba loại đánh giá cho mỗi phương pháp** (CV chạy trên mẫu phân tầng $15{,}000$ dòng của Train): (i) **phương sai giải thích** bằng PCA trên khối cột đã chuẩn hóa ($\text{EVR}_1$ và $n_{90}$); (ii) **VIF** của ma trận $[\text{16 biến số} \mid \text{cột mã hóa}]$ để phát hiện đa cộng tuyến *mới phát sinh*; (iii) **CV F1 5-fold** của lớp `Yes` với `HistGradientBoostingClassifier` cố định, mã hóa được `fit` lại *trong từng fold*. Ngoài $5$ phương pháp đơn (M1–M5) có thêm $3$ cấu hình **kết hợp** H1–H3: One-Hot cho các biến ít mức và đổi riêng cách mã hóa `Location`.
+**Ba loại đánh giá cho mỗi phương pháp** (CV chạy trên mẫu phân tầng $15{,}000$ dòng của Train): (i) **phương sai giải thích** bằng PCA trên khối cột đã chuẩn hóa ($\text{EVR}_1$ và $n_{90}$); (ii) **VIF** của ma trận $[\text{16 numeric variables} \mid \text{encoded columns}]$ để phát hiện đa cộng tuyến *mới phát sinh*; (iii) **CV F1 5-fold** của lớp `Yes` với `HistGradientBoostingClassifier` cố định, mã hóa được `fit` lại *trong từng fold*. Ngoài $5$ phương pháp đơn (M1–M5) có thêm $3$ cấu hình **kết hợp** H1–H3: One-Hot cho các biến ít mức và đổi riêng cách mã hóa `Location`.
 
 ### 5.2. Kết quả
 
@@ -941,7 +941,7 @@ Bốn chiến lược, từ vựng chỉ xây trên Train, OOV đo trên Test:
 | Giữ stop words | $5{,}716$ | $2.2889$ | $0.8843$ | $0.8241$ | $0.7213$ | $0.9336$ |
 | Loại stop words (English) | $5{,}447$ | $2.0009$ | $0.8843$ | $0.8176$ | $0.7073$ | $0.9301$ |
 
-Chênh lệch khi chuyển từ Giữ stop words sang Loại stop words (English): $\Delta \lvert V\rvert = -269$ ($-4.71\%$), $\Delta \text{MI TB} = -0.2880 \times 10^{-4}$ ($-12.58\%$), $\Delta \text{Accuracy} = 0.0000$, $\Delta \text{Macro F1} = -0.0065$, $\Delta \text{F1 lớp } 0 = -0.0140$, $\Delta \text{ROC-AUC} = -0.0035$.
+Chênh lệch khi chuyển từ Giữ stop words sang Loại stop words (English): $\Delta \lvert V\rvert = -269$ ($-4.71\%$), $\Delta \text{MI TB} = -0.2880 \times 10^{-4}$ ($-12.58\%$), $\Delta \text{Accuracy} = 0.0000$, $\Delta \text{Macro F1} = -0.0065$, $\Delta \text{F1 class } 0 = -0.0140$, $\Delta \text{ROC-AUC} = -0.0035$.
 
 ### 13.3. Phân tích
 
@@ -964,7 +964,7 @@ Chênh lệch khi chuyển từ Giữ stop words sang Loại stop words (English
 | Snowball (Porter2) | Bản cải tiến của Porter | Luật chặt chẽ hơn, gom mạnh hơn một chút |
 | WordNet Lemmatizer | Tra từ điển WordNet | Bảo thủ hơn; phụ thuộc nhãn từ loại (POS) |
 
-**Collision rate** $= 1 - \frac{\lvert V_{\text{sau}}\rvert}{\lvert V_{\text{trước}}\rvert}$: tỉ lệ từ vựng bị gộp; cao nghĩa là giảm chiều mạnh nhưng có nguy cơ gộp nhầm. Văn bản đã chuẩn hóa được lọc stop words NLTK (giữ phủ định/đối lập) trước khi biến đổi; mô hình đánh giá là `TfidfVectorizer(ngram_range=(1,2), min_df=5)` + `LogisticRegression(class_weight="balanced")`, $5$-fold phân tầng chỉ trên Train.
+**Collision rate** $= 1 - \frac{\lvert V_{\text{after}}\rvert}{\lvert V_{\text{before}}\rvert}$: tỉ lệ từ vựng bị gộp; cao nghĩa là giảm chiều mạnh nhưng có nguy cơ gộp nhầm. Văn bản đã chuẩn hóa được lọc stop words NLTK (giữ phủ định/đối lập) trước khi biến đổi; mô hình đánh giá là `TfidfVectorizer(ngram_range=(1,2), min_df=5)` + `LogisticRegression(class_weight="balanced")`, $5$-fold phân tầng chỉ trên Train.
 
 ### 14.2. Kết quả
 
@@ -1020,7 +1020,7 @@ Năm biểu diễn của cùng kho văn bản (`clean_text` của Chương 14) �
 Các thước đo:
 
 - **Sparsity** $= 1 - \frac{\text{nnz}}{N \cdot d}$.
-- **Cosine similarity** giữa các cặp **cùng lớp** ($0$–$0$, $1$–$1$) và **khác lớp** ($0$–$1$), đo độ lớn chênh lệch bằng **Cohen's $d$** và $\text{AUC cặp} = U/(n_1 n_2)$ của Mann-Whitney (xác suất một cặp cùng lớp có cosine cao hơn một cặp khác lớp).
+- **Cosine similarity** giữa các cặp **cùng lớp** ($0$–$0$, $1$–$1$) và **khác lớp** ($0$–$1$), đo độ lớn chênh lệch bằng **Cohen's $d$** và $\text{pairwise AUC} = U/(n_1 n_2)$ của Mann-Whitney (xác suất một cặp cùng lớp có cosine cao hơn một cặp khác lớp).
 - **Silhouette theo nhãn thật**: coi hai nhãn là hai cụm, $s(i) = \frac{b(i) - a(i)}{\max\{a(i), b(i)\}}$, khoảng cách $1 - \cos$.
 - **t-SNE 2D** (perplexity $30$) chỉ để trực quan hóa; với ma trận thưa, chiếu xuống $50$ chiều bằng `TruncatedSVD` rồi chuẩn hóa $\ell_2$.
 - **Bộ dò tuyến tính**: Logistic Regression (`class_weight="balanced"`) đánh giá trên Test, để nối các thước đo hình học với khả năng phân loại thực tế.
@@ -1070,7 +1070,7 @@ Từ mẫu cân bằng có $1{,}124{,}250$ cặp $0$–$0$, $1{,}124{,}250$ cặ
 
 ### 15.4. Silhouette và t-SNE
 
-| Biểu diễn | Silhouette (cosine, không gian gốc) | Ước lượng $\frac{\Delta}{1 - \overline{\cos}_{\text{khác}}}$ | Silhouette (t-SNE 2D) |
+| Biểu diễn | Silhouette (cosine, không gian gốc) | Ước lượng $\frac{\Delta}{1 - \overline{\cos}_{\text{different}}}$ | Silhouette (t-SNE 2D) |
 |---|---|---|---|
 | BoW | $0.0168$ | $0.0171$ | $0.0458$ |
 | TF-IDF ($n=1$) | $0.0079$ | $0.0079$ | $0.1249$ |
@@ -1081,7 +1081,7 @@ Từ mẫu cân bằng có $1{,}124{,}250$ cặp $0$–$0$, $1{,}124{,}250$ cặ
 **Phân tích.**
 
 - **Không biểu diễn nào có cấu trúc cụm theo nhãn.** Theo quy ước Kaufman & Rousseeuw, silhouette dưới $0.25$ nghĩa là không có cấu trúc cụm đáng kể. Giá trị cao nhất là $0.1249$ (không gian gốc) và $0.2126$ (t-SNE), đều dưới ngưỡng này; với biểu diễn thưa, silhouette gốc chỉ $0.0035$–$0.0168$, gần như không phân biệt được với $0$.
-- **Silhouette gốc thực chất là chênh lệch cosine tương đối.** Với hai cụm, $a(i) \approx 1 - \overline{\cos}_{\text{cùng}}$ và $b(i) \approx 1 - \overline{\cos}_{\text{khác}}$, nên $s \approx \frac{\overline{\cos}_{\text{cùng}} - \overline{\cos}_{\text{khác}}}{1 - \overline{\cos}_{\text{khác}}}$; cột "ước lượng" tính từ số liệu mục 15.3 khớp với giá trị đo (khớp gần hoàn hảo ở $4$ biểu diễn thưa, lệch $0.015$ ở Word2Vec). Hệ quả: silhouette giảm khi tăng $n$ ($0.0079 \to 0.0039 \to 0.0035$) là **hiệu ứng của thang cosine**, không phải bằng chứng n-gram làm hai lớp xa nhau hơn (Cohen's $d$ thậm chí tăng nhẹ). Tương tự, BoW có silhouette cao hơn TF-IDF ($n=1$) dù $d$ ngược lại, vì silhouette không chuẩn hóa theo độ phân tán còn $d$ thì có.
+- **Silhouette gốc thực chất là chênh lệch cosine tương đối.** Với hai cụm, $a(i) \approx 1 - \overline{\cos}_{\text{same}}$ và $b(i) \approx 1 - \overline{\cos}_{\text{different}}$, nên $s \approx \frac{\overline{\cos}_{\text{same}} - \overline{\cos}_{\text{different}}}{1 - \overline{\cos}_{\text{different}}}$; cột "ước lượng" tính từ số liệu mục 15.3 khớp với giá trị đo (khớp gần hoàn hảo ở $4$ biểu diễn thưa, lệch $0.015$ ở Word2Vec). Hệ quả: silhouette giảm khi tăng $n$ ($0.0079 \to 0.0039 \to 0.0035$) là **hiệu ứng của thang cosine**, không phải bằng chứng n-gram làm hai lớp xa nhau hơn (Cohen's $d$ thậm chí tăng nhẹ). Tương tự, BoW có silhouette cao hơn TF-IDF ($n=1$) dù $d$ ngược lại, vì silhouette không chuẩn hóa theo độ phân tán còn $d$ thì có.
 - **Không nên đọc "Word2Vec gấp $7$–$36$ lần" theo nghĩa đen.** Silhouette của Word2Vec cao gấp $7.4$ lần BoW và $36$ lần TF-IDF ($n=1$–$3$), nhưng $d$ chỉ gấp $1.5$–$1.8$ lần. Phần lớn chênh lệch đến từ việc khoảng cách của Word2Vec co về vùng rất nhỏ ($1 - \cos \approx 0.12$–$0.14$). Kết luận định tính (Word2Vec tách hai lớp tốt nhất về hình học) nhất quán giữa silhouette, $d$ và AUC cặp; độ lớn thì không.
 - **Silhouette t-SNE cao hơn nhiều nhưng đo thứ khác.** t-SNE giữ quan hệ láng giềng gần và bóp méo khoảng cách xa nên đo mức "thuần nhãn cục bộ" chứ không phải độ tách toàn cục; kết quả phụ thuộc perplexity, seed và bước SVD. Hai cột silhouette không so sánh trực tiếp được, và thứ hạng giữa các biểu diễn thưa **đảo ngược** giữa hai cột (gốc: BoW cao nhất; t-SNE: TF-IDF $n=1$–$2$ cao nhất, BoW thấp nhất). Chỉ nên kết luận: Word2Vec cao nhất ở cả hai cột; thứ hạng các biểu diễn còn lại không ổn định.
 - **Hình t-SNE.** Ở cả $5$ panel hai lớp trộn lẫn trên phần lớn mặt phẳng, không tạo hai vùng riêng. Word2Vec cho xu hướng rõ nhất (lớp $0$ dồn về một phía, lớp $1$ về phía còn lại, dải giữa vẫn trộn lẫn); ở TF-IDF ($n=1$–$2$, $n=1$–$3$) còn vài cụm nhỏ chặt gồm hầu hết điểm lớp $0$ ở mép. Có thể là các đánh giá có khuôn mẫu từ ngữ lặp lại mà n-gram bắt được; chưa được kiểm chứng bằng cách đọc văn bản trong cụm. Trục t-SNE không có ý nghĩa nên chỉ quan hệ lân cận đáng quan sát.

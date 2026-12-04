@@ -4,7 +4,8 @@
 
 - Họ và tên: Hoàng Minh Huy
 - MSSV: 24127278
-- Email: [Email]
+- Email: hmhuy2428@clc.fitus.edu.vn
+- Github: https://github.com/HoangM-Huy/Data-Processing
 
 ## Tổng quan
 
@@ -13,10 +14,11 @@ Cuốn book trình bày đồ án Data Mining với hai phần:
   vào khám phá dữ liệu, cơ chế thiếu dữ liệu, điền khuyết, ngoại lai, chuẩn hóa,
   mã hóa biến phân loại, lựa chọn đặc trưng, pipeline chống rò rỉ dữ liệu và xử lý
   mất cân bằng lớp.
-- **Phần (b) — Dữ liệu văn bản / NLP:** phân tích khám phá văn bản, chuẩn hóa,
-  tokenization, stop words, stemming/lemmatization, xử lý phủ định (`_NEG`),
-  vector hóa (BoW, TF-IDF, Word2Vec, Sentence Transformer), hợp nhất/giảm chiều và
-  ablation trên tập kiểm tra.
+- **Phần (b) — Dữ liệu văn bản / NLP:** **Women's E-Commerce Clothing Reviews
+  (`Womens Clothing E-Commerce Reviews.csv`)**, tập trung vào phân tích khám phá
+  văn bản, chuẩn hóa, tokenization, stop words, stemming/lemmatization, xử lý
+  phủ định (`_NEG`), vector hóa (BoW, TF-IDF, Word2Vec, Sentence Transformer),
+  hợp nhất/giảm chiều và ablation trên tập kiểm tra.
 
 ## Nội dung
 
@@ -28,7 +30,7 @@ Cuốn book trình bày đồ án Data Mining với hai phần:
    phát hiện ngoại lai, chuẩn hóa, mã hóa biến phân loại, lựa chọn đặc trưng,
    pipeline hoàn chỉnh và thử nghiệm mất cân bằng lớp.
 
-### Phần (b): Dữ liệu văn bản / NLP
+### Phần (b): Dữ liệu văn bản / NLP (`Womens Clothing E-Commerce Reviews.csv`)
 
 3. [EDA và chuẩn hóa văn bản](./06_text_preprocessing.ipynb): phân tích độ dài,
    tần suất từ, TTR, luật Zipf, chuẩn hóa từng bước, tokenization, stop words và

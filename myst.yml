@@ -1,23 +1,30 @@
-# See docs at: https://mystmd.org/guide/frontmatter
 version: 1
 project:
   id: 2c18313f-092d-4d5a-81e1-7a68b6a06a09
   title: "Đồ án tiền xử lý dữ liệu"
-  description: "Báo cáo EDA và tiền xử lý dữ liệu cho đồ án Data Mining, phần (a) dữ liệu dạng bảng."
+  description: "Báo cáo EDA, tiền xử lý, kỹ thuật đặc trưng và đánh giá cho dữ liệu bảng (Phần a) và văn bản/NLP (Phần b)."
   keywords:
     - data preprocessing
     - feature engineering
     - exploratory data analysis
+    - text processing
+    - nlp
     - weather data
+    - e-commerce reviews
   authors:
-    - name: "[Họ và tên]"
+    - name: "Hoàng Minh Huy"
       affiliations:
-        - "[MSSV]"
+        - "24127278 - VNU-HCMUS"
   github: https://github.com/HoangM-Huy/Data-Processing
   toc:
     - file: book/index.md
-    - file: book/01_EDA_tabular.ipynb
-    - file: book/02_preprocessing_tabular.ipynb
+    - title: "Phần (a): Dữ liệu dạng bảng"
+      children:
+        - file: book/01_EDA_tabular.ipynb
+        - file: book/02_preprocessing_tabular.ipynb
+    - title: "Phần (b): Dữ liệu văn bản / NLP"
+      children:
+        - file: book/06_text_preprocessing.ipynb
     - file: book/report.md
 site:
   template: book-theme
