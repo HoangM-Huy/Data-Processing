@@ -15,10 +15,10 @@ project:
         - "[MSSV]"
   github: https://github.com/HoangM-Huy/Data-Processing
   toc:
-    - file: index.md
-    - file: 01_EDA_tabular.ipynb
-    - file: 02_preprocessing_tabular.ipynb
-    - file: report.md
+    - file: book/index.md
+    - file: book/01_EDA_tabular.ipynb
+    - file: book/02_preprocessing_tabular.ipynb
+    - file: book/report.md
 site:
   template: book-theme
   # options:
